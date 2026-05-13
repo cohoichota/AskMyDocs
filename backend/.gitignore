@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# environment variables
+.env
+.env.local
+.env.*.local
+
+# Prisma generated client (can be regenerated with prisma generate)
+# Comment out if you want to commit the generated client
+node_modules/.prisma/
+
+# uploads / user files
+uploads/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# misc
+.DS_Store
+*.pem
+
+# coverage
+coverage/

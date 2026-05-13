@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 260 60% 5%;
+    --foreground: 210 40% 98%;
+    --card: 260 50% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 260 50% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 260 84% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 260 50% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 260 50% 12%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 260 84% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 260 50% 15%;
+    --input: 260 50% 15%;
+    --ring: 260 84% 60%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom Utilities for AI-Native feel */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.glow {
+  box-shadow: 0 0 20px -5px rgba(124, 58, 237, 0.4);
+}
+
+.typing-indicator span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: typing 1.4s infinite both;
+  margin: 0 2px;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Markdown styling inside Chat Bubbles */
+.prose {
+  @apply text-foreground/90 max-w-none;
+}
+.prose p {
+  @apply mb-4 last:mb-0;
+}
+.prose pre {
+  @apply bg-black/40 rounded-lg p-4 overflow-x-auto border border-white/10;
+}
+.prose code {
+  @apply bg-black/40 px-1.5 py-0.5 rounded text-sm text-primary-foreground font-mono;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply text-white font-semibold mb-2 mt-4;
+}
+.prose ul, .prose ol {
+  @apply pl-6 mb-4 list-disc;
+}
+.prose ol {
+  @apply list-decimal;
+}
